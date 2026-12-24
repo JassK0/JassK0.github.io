@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jassnoor Kahlon</title>
+<meta name="claude:search" content="A scrolling 3D portfolio lit by the owner's own photographs. One strand of orange printer filament writes a name and runs past a camera, a 3D printed rabbit, a golf ball frozen by strobe, casino chip towers and a macropad, then prints the Toronto skyline.">
+<meta name="description" content="Software, photographs, 3D prints and a lot of golf practice. The site of Jassnoor Kahlon, computer science student in Brampton.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4a2f35">
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#fff8ee;--soft:#f1dfcf;--orange:#ff6a32;--dark:#1c1214;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#35232a;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 18px/1.5 "Familjen Grotesk",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0}ul{padding:0;list-style:none}
+h2{font-size:clamp(36px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1.5px}
+button:disabled{opacity:.6}button,.btn{font:600 17px/1.1 "Familjen Grotesk",Arial,sans-serif;color:var(--ink);background:#1c121466;border:1.5px solid #fff8ee8c;border-radius:99px;min-height:44px;padding:11px 19px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--dark)}
+.main{background:var(--ink);border-color:var(--ink);color:var(--dark)}.main:hover{background:var(--orange);border-color:var(--orange)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:-1}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;gap:24px;align-items:center;padding:20px clamp(18px,3.4vw,52px);font-weight:600}
+header a{text-decoration:none;padding:8px 0}header a:hover,header [aria-current]{text-decoration:underline;text-underline-offset:7px}#unlight{position:absolute;top:100%;left:clamp(18px,3.4vw,52px);font-size:15px;padding:8px 15px}
+body::after{content:"";position:fixed;inset:0;z-index:4;background:#2b1c22;opacity:0;pointer-events:none;transition:opacity .18s}.cut::after{opacity:1}
+header nav{margin-left:auto;display:flex;gap:clamp(14px,2.2vw,32px)}
+.ch{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.txt{position:absolute;left:clamp(18px,5.5vw,88px);top:50%;transform:translateY(-50%);width:min(430px,36vw);display:grid;gap:18px;justify-items:start}
+.right .txt{left:auto;right:clamp(18px,5.5vw,88px)}
+section:focus{outline:none}.txt p{color:var(--soft);text-shadow:0 1px 14px #1c121499}
+@media(min-width:761px) and (max-height:820px){.txt{top:calc(50% + 26px);gap:13px;font-size:16.5px}h2{font-size:clamp(34px,3.7vw,50px)}}
+.row{display:flex;flex-wrap:wrap;gap:9px}.sm{font-size:15.5px;line-height:1.45}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><a href="#top">Jassnoor Kahlon</a><nav><a href="#photos">Photos</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#hello">Contact</a></nav><button id="unlight" hidden></button></header>
+
+<style>
+#top .txt{top:auto;bottom:clamp(26px,6vh,64px);transform:none;width:min(560px,calc(100vw - 36px));gap:12px}
+h1{font-size:clamp(20px,1.9vw,27px);line-height:1.15;font-weight:700;letter-spacing:-.015em}
+#top p{font-size:clamp(18px,1.55vw,22px);line-height:1.4}
+#pick{position:absolute;right:clamp(18px,5.5vw,88px);bottom:clamp(26px,6vh,64px);color:var(--soft);font-size:16px}
+</style>
+<main>
+<section class="ch" id="top" data-ch="hero" style="height:125vh"><div class="stage">
+  <div class="txt"><h1>Jassnoor Kahlon, computer science student in Brampton</h1>
+  <p>I write software, take photographs, 3D print things and am slowly learning golf. Everything on this page is lit by a photo I took.</p></div>
+  <p id="pick"></p>
+</div></section>
+
+<section class="ch right" data-ch="lens" style="height:290vh"><div class="stage">
+  <div class="txt" id="lens1"><h2>I take photographs</h2><p>On a Sony a6000, often around sunset, when the lights come on before the sky goes out.</p></div>
+  <p id="lens2" class="cap">Corner at dusk. 20 mm, ƒ/4, 1/60 s, ISO 250</p>
+</div></section>
+<style>
+.cap{position:absolute;left:clamp(18px,5.5vw,88px);bottom:clamp(26px,6vh,64px);font-weight:600;opacity:0;text-shadow:0 1px 12px #000a}
+#photos{padding:13vh 0 14vh}
+#photos>div:first-child{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;padding:0 clamp(18px,5.5vw,88px) 34px}
+#arrows{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#arrows p{margin-right:14px;color:var(--soft)}#photos>div p{max-width:42ch;color:var(--soft)}
+#reel{--h:min(57vh,640px);display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px clamp(18px,5.5vw,88px) 26px;scrollbar-color:#fff8ee88 transparent}
+#reel figure{flex:none;width:calc(var(--h)*.6667);scroll-snap-align:center;display:grid;gap:12px;align-content:start}
+#reel .wide{width:calc(var(--h)*1.5)}#reel img{width:100%;height:auto;display:block;background:#0003;box-shadow:0 24px 60px -18px #000b}
+#reel figcaption{display:flex;justify-content:space-between;gap:16px;align-items:center;font-size:16px;line-height:1.35}#reel figcaption b{display:block}#reel figcaption span{color:var(--soft)}
+#reel figure:not(.wide) figcaption{flex-direction:column;align-items:start}#reel a{display:block;cursor:zoom-in}#reel.drag,#reel.drag a{cursor:grabbing;scroll-snap-type:none;user-select:none}#big{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100dvh}#big::backdrop{background:#140c0ff2}#big>div{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:20px;justify-items:center;pointer-events:none}#big img{width:100%;height:100%;object-fit:contain}#big .row{pointer-events:auto;align-items:center;justify-content:center}#big p{flex-basis:100%;text-align:center}#reel button{white-space:nowrap;flex:none;font-size:15px;padding:9px 15px}
+@media(max-width:760px){#reel figure{width:min(76vw,340px)}#reel{gap:16px}#reel .wide{width:86vw}#reel figcaption{flex-direction:column;align-items:start;gap:9px}}
+</style>
+<section class="ch" id="photos" data-ch="reel">
+  <div><h2>Pick a photo, change the light</h2><div id="arrows"><p>Each one can light the whole site, reflections and all.</p><button id="prev">Previous</button><button id="next">Next</button></div></div>
+  <div id="reel" tabindex="0" role="group" aria-label="Photographs"></div>
+</section>
+
+<section class="ch" id="projects" data-ch="frame" style="height:200vh"><div class="stage">
+  <div class="txt"><h2>Then I wrote software for the camera</h2>
+  <p>Frame Lab runs on the a6000 itself. It adds framing guides, date stamps, film finishes and a page that sends photos to your phone.</p>
+  <div class="row" id="looks"></div>
+  <p class="sm">Built on Recipe Lab by André Domingues, whose film recipes and camera research it extends. The looks here are my own imitations for the web.</p>
+  <a class="btn main" href="https://github.com/JassK0/frame-lab-sony-pmca">Frame Lab on GitHub</a></div>
+</div></section>
+
+<style>
+.gene{display:grid;grid-template-columns:3.6em 1fr;gap:4px 14px;align-items:center;width:100%;font-weight:600}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#fff8eea6;border-radius:2px}input[type=range]::-moz-range-track{height:3px;background:#fff8eea6;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:var(--ink);border:0}input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
+</style>
+<section class="ch right" data-ch="forager" style="height:240vh"><div class="stage">
+  <div class="txt"><h2>The Forager</h2>
+  <p>Rabbits and foxes in a 3D world, each with its own genome: about 80 genes, plus a small brain it inherits from its parents. Nobody scripts what happens next.</p>
+  <div class="gene"><label for="g1">Ears</label><input type="range" id="g1" min="45" max="150" value="100"><label for="g2">Build</label><input type="range" id="g2" min="80" max="126" value="100"><label for="g3">Coat</label><input type="range" id="g3" min="0" max="100" value="0"></div>
+  <p class="sm">Change a gene and the print follows. The real one runs on Python, NumPy and Three.js.</p>
+  <a class="btn main" href="https://github.com/JassK0/the-forager">The Forager on GitHub</a></div>
+</div></section>
+
+<style>
+#shot{display:flex;gap:26px;flex-wrap:wrap}#shot div{font-size:15.5px;color:var(--soft);line-height:1.3}#shot b{display:block;color:var(--ink);font-size:30px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+</style>
+<section class="ch" data-ch="golf" style="height:220vh"><div class="stage">
+  <div class="txt"><h2>A launch monitor I want to build</h2>
+  <p>I'm new to golf, so of course I'm planning the gadget. A strobe freezes the ball four times in one frame. A Raspberry Pi and OpenCV measure the gaps and the turn between them.</p>
+  <div class="row" id="clubs"></div>
+  <div id="shot" aria-live="polite"></div>
+  <p class="sm">An idea in progress. Numbers are typical examples, and the spacing is to scale for a flash every 2 milliseconds.</p></div>
+</div></section>
+
+<style>
+#towers{width:100%;display:grid;gap:3px;font-size:16px;font-variant-numeric:tabular-nums}@media(min-width:761px) and (max-height:820px){#towers{grid-template-columns:1fr 1fr;gap:0 20px}}#towers li{display:flex;justify-content:space-between;border-bottom:1px solid #fff8ee38;padding:3px 0}#towers b{font-weight:700}
+#hand{font-weight:700;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+</style>
+<section class="ch right" data-ch="chips" style="height:240vh"><div class="stage">
+  <div class="txt"><h2>Eight ways to lose to the house</h2>
+  <p>My blackjack simulator gave eight betting systems $1,000 each and played 15 million hands. Every chip here is $25, averaged over 5,000 players.</p>
+  <p id="hand"></p><ul id="towers"></ul>
+  <div class="row"><a class="btn main" href="https://black-jack-analytics.vercel.app/">Try the simulator</a><a class="btn" href="https://github.com/JassK0/BlackJack-Analytics">Code</a></div></div>
+</div></section>
+
+<section class="ch" data-ch="care" style="height:220vh"><div class="stage">
+  <div class="txt"><h2>Care Sync</h2>
+  <p>Three people see the same patient and write three notes. Care Sync reads them together and catches the two that can't both be true. I built it for the IBM Z Sheridan BYTE hackathon at TMU Tech Week 2026.</p>
+  <p class="sm">Next.js, TypeScript and the OpenAI API. These notes are invented: a nurse writes "on 4 L of oxygen", a physiotherapist "walked 10 m with help", and a physician "stable on room air".</p>
+  <a class="btn main" href="https://github.com/JassK0/care-sync">Care Sync on GitHub</a></div>
+</div></section>
+
+<style>
+#vocal .txt{left:50%;right:auto;top:auto;bottom:15vh;transform:translateX(-50%);justify-items:center;text-align:center;width:min(620px,calc(100vw - 36px))}#say{min-height:3em;font-weight:600;color:var(--ink)!important}
+</style>
+<section class="ch" id="vocal" data-ch="vocal" style="height:150vh"><div class="stage">
+  <div class="txt"><h2>VocalAI picks up the phone</h2>
+  <p>I'm co-founding a voice agent for small businesses, so a barber mid-haircut doesn't lose the booking. It hasn't launched yet.</p>
+  <button class="main" id="ring">Hear a sample call</button>
+  <p id="say" class="sm" aria-live="polite">A scripted sample in your browser's own voice, not the real agent.</p></div>
+</div></section>
+
+<section class="ch right" id="work" data-ch="pad" style="height:190vh"><div class="stage">
+  <div class="txt"><h2>Work and school</h2>
+  <div class="row" id="keys"></div>
+  <div id="job" style="display:grid;gap:8px;min-height:12em;align-content:start" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#hello .txt{top:clamp(90px,15vh,150px);transform:none}#hello li{padding:5px 0;color:var(--soft)}
+#hello .big{font-size:17px}
+</style>
+<section class="ch" id="hello" data-ch="city" style="height:230vh"><div class="stage">
+  <div class="txt"><h2>Where the strand ends up</h2>
+  <p>Toronto, one layer at a time. Thanks for scrolling the whole spool.</p>
+  <div class="row"><a class="btn main" href="https://github.com/JassK0">GitHub</a><a class="btn" href="https://www.instagram.com/jassnoorkahlon/">Instagram</a></div>
+  <ul class="sm"><li><a href="https://github.com/JassK0/Easy-Anki">Easy-Anki</a>, flashcards from a spreadsheet</li><li><a href="https://github.com/JassK0/java-trading-bot">Java trading bot</a>, options on RSI signals</li><li><a href="https://github.com/JassK0/nbastat">NBA stats predictor</a>, from first year</li></ul></div>
+</div></section>
+</main>
+<dialog id="big" aria-label="Photo"><div><img id="bigimg" alt=""><div class="row"><p id="bigcap" aria-live="polite"></p><button id="bigprev">Previous</button><button id="bignext">Next</button><button class="main" id="bigclose">Close</button></div></div></dialog>
+<style>
+@media(max-width:760px){
+ body{font-size:16.5px}header{padding:14px 18px;gap:12px;font-size:15px}header nav{gap:13px}
+ .txt,.right .txt{left:18px;right:18px;top:auto;bottom:22px;transform:none;width:auto;gap:11px}h2{font-size:32px}.sm{font-size:14.5px}
+ #pick{display:none}button,.btn{font-size:15.5px;padding:9px 15px}
+ #towers{grid-template-columns:1fr 1fr;gap:0 18px;font-size:14.5px}#shot b{font-size:23px}#shot{gap:18px}
+ #hello .txt{top:auto;bottom:22px}#hello ul{display:none}#job{min-height:8em!important}.gene{gap:0 12px}
+}
+.nogl body,.nogl{background:#4a2f35}.nogl .ch{height:auto!important}.nogl .stage{position:static;height:auto;padding:60px 0}.nogl .txt{position:static;transform:none;width:auto;max-width:640px;margin:auto;padding:0 18px}.nogl .cap{display:none}
+</style>
+<script type="module" src="main.js"></script>
+</body>
+</html>
