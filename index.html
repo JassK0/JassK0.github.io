@@ -28,7 +28,7 @@ button:hover,.btn:hover,button[aria-pressed=true]{background:var(--ink);border-c
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:-1}
 header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;gap:24px;align-items:center;padding:20px clamp(18px,3.4vw,52px);font-weight:600}
-header a{text-decoration:none;padding:8px 0}header a:hover,header [aria-current]{text-decoration:underline;text-underline-offset:7px}#unlight{position:absolute;top:100%;left:clamp(18px,3.4vw,52px);font-size:15px;padding:8px 15px}
+header a{text-decoration:none;padding:8px 0}header a:hover,header [aria-current]{text-decoration:underline;text-underline-offset:7px}header #cv{padding:10px 19px;text-decoration:none}#unlight{position:absolute;top:100%;left:clamp(18px,3.4vw,52px);font-size:15px;padding:8px 15px}
 body::after{content:"";position:fixed;inset:0;z-index:4;background:#2b1c22;opacity:0;pointer-events:none;transition:opacity .18s}.cut::after{opacity:1}
 header nav{margin-left:auto;display:flex;gap:clamp(14px,2.2vw,32px)}
 .ch{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
@@ -39,7 +39,7 @@ section:focus{outline:none}.txt p{color:var(--soft);text-shadow:0 1px 14px #1c12
 .row{display:flex;flex-wrap:wrap;gap:9px}.sm{font-size:15.5px;line-height:1.45}
 </style>
 <canvas id="gl" aria-hidden="true"></canvas>
-<header><a href="#top">Jassnoor Kahlon</a><nav><a href="#photos">Photos</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#hello">Contact</a></nav><button id="unlight" hidden></button></header>
+<header><a href="#top" aria-label="Jassnoor Kahlon">Jassnoor<span> Kahlon</span></a><nav><a href="#photos">Photos</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#hello">Contact</a></nav><a class="btn main" id="cv" href="Jassnoor_Kahlon_Resume.pdf" target="_blank" rel="noopener">Resume</a><button id="unlight" hidden></button></header>
 
 <style>
 #top .txt{top:auto;bottom:clamp(26px,6vh,64px);transform:none;width:min(560px,calc(100vw - 36px));gap:12px}
@@ -131,7 +131,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;m
 </style>
 <section class="ch" id="vocal" data-ch="vocal" style="height:150vh"><div class="stage">
   <div class="txt"><h2>VocalAI picks up the phone</h2>
-  <p>I'm co-founding a voice agent for small businesses, so a barber mid-haircut doesn't lose the booking. It hasn't launched yet.</p>
+  <p>I'm co-founding a voice agent for small businesses, so a barber mid-haircut doesn't lose the booking. Three businesses are piloting it.</p>
   <button class="main" id="ring">Hear a sample call</button>
   <p id="say" class="sm" aria-live="polite">A scripted sample in your browser's own voice, not the real agent.</p></div>
 </div></section>
@@ -156,12 +156,13 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;m
 <dialog id="big" aria-label="Photo"><div><img id="bigimg" alt=""><div class="row"><p id="bigcap" aria-live="polite"></p><button id="bigprev">Previous</button><button id="bignext">Next</button><button class="main" id="bigclose">Close</button></div></div></dialog>
 <style>
 @media(max-width:760px){
- body{font-size:16.5px}header{padding:14px 18px;gap:12px;font-size:15px}header nav{gap:13px}
+ body{font-size:16.5px}header{padding:14px 18px;gap:12px;font-size:15px}header nav{gap:clamp(8px,2.9vw,13px)}header span{display:none}header #cv{padding:8px 13px;min-height:40px;font-size:15px}
  .txt,.right .txt{left:18px;right:18px;top:auto;bottom:22px;transform:none;width:auto;gap:11px}h2{font-size:32px}.sm{font-size:14.5px}
  #pick{display:none}button,.btn{font-size:15.5px;padding:9px 15px}
  #towers{grid-template-columns:1fr 1fr;gap:0 18px;font-size:14.5px}#shot b{font-size:23px}#shot{gap:18px}
  #hello .txt{top:auto;bottom:22px}#hello ul{display:none}#job{min-height:8em!important}.gene{gap:0 12px}
 }
+@media(max-width:385px){header>a:first-child{display:none}header nav{margin:0;gap:14px}header #cv{margin-left:auto}}
 .nogl body,.nogl{background:#4a2f35}.nogl .ch{height:auto!important}.nogl .stage{position:static;height:auto;padding:60px 0}.nogl .txt{position:static;transform:none;width:auto;max-width:640px;margin:auto;padding:0 18px}.nogl .cap{display:none}
 </style>
 <script type="module" src="main.js"></script>

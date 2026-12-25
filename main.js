@@ -173,7 +173,7 @@ $('ring').onclick = () => { const lines = ['Thanks for calling the shop. Everyon
 
 // 8: a macropad for a menu
 const JOBS = [
-  ['RBC', 'RBC Investor Services', 'AI Transformation Engineer', "An internship that began in September 2026. I sit with operations teams, find the slow parts of their day, and build AI agents and web apps that take them over.", '#ff5a22', '#2a0d04'],
+  ['RBC', 'RBC Investor Services', 'AI Engineer Intern', "An internship that began in September 2026. I sit with operations teams, find the slow parts of their day, and build AI agents and web apps that take them over.", '#ff5a22', '#2a0d04'],
   ['JK', 'JK Tech', 'My freelance studio', 'Full-stack web apps and AI products for small companies, mostly in Next.js, TypeScript and Supabase.', '#efe8d8', '#1b1c1f'],
   ['TMU', 'Toronto Metropolitan', 'Computer science, 2028', 'Haskell, Rust, C and assembly for class. Keyboard firmware and Arduino for fun.', '#efe8d8', '#1b1c1f'],
   ['Akal', 'Akal Academy', 'Lead coding instructor, 2025', 'A volunteer role. I wrote the programming curriculum and taught it to students aged 10 to 15.', '#efe8d8', '#1b1c1f'],
